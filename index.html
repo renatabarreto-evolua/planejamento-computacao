@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planejamento 2027 · Computação Fund I</title>
+<meta name="claude:search" content="Planejamento trimestral simples de BNCC Computação para 2027, do 1º ao 5º ano. O professor escolhe a série, o trimestre e o dia da aula e recebe as semanas com as aulas do Livro do Professor, o essencial de cada aula e as conexões com Matemática, que pode marcar para trabalhar. Exporta a planilha no modelo de três etapas. Visual de carta náutica em azul e laranja.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@1,8..60,400&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#07121d);--ink:light-dark(#14212e,#e6eef6);--mute:light-dark(#566475,#9fb0c2);
+--line:light-dark(#d9e4ee,#1b2f43);--panel:light-dark(#edf4fa,#0e2032);--grid:light-dark(#dce8f2,#10263a);
+--sea:light-dark(#1b6ca8,#62b2ee);--teal:light-dark(#0f7f7c,#45cbc3);--sun:light-dark(#c95f05,#ff9a3d);--onsea:light-dark(#ffffff,#05121e);
+--red:light-dark(#b8372b,#f07a6e);--pc:var(--sea);--md:var(--teal);--cd:var(--sun);
+--disp:Archivo,"Arial Narrow",Arial,sans-serif;--ital:"Source Serif 4",Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--disp);font-stretch:112%;letter-spacing:-.02em;text-wrap:balance;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+.w{max-width:1100px;margin:0 auto;padding-inline:max(16px,4vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--panel);border-bottom:1px solid var(--line);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:56px 56px}
+.top .w{padding-block:clamp(24px,4vw,44px) 22px}
+.kick{margin:0;font-weight:700;color:var(--sun)}
+.top h1{font-weight:800;font-size:clamp(32px,5vw,48px);line-height:1.04;font-stretch:118%;color:var(--sea);margin:6px 0 4px}
+.lede{font:italic 400 19px/1.4 var(--ital);margin:0}
+.passos{display:grid;gap:16px;margin-top:22px}
+.fl{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:44px;min-width:52px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font:800 17px var(--disp)}
+.chips button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:var(--onsea)}
+.linha{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px 16px;align-items:end}
+.linha input,.linha select{width:100%;min-height:44px;font-size:16px;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg)}
+.dias{display:flex;gap:8px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.b{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-weight:700}
+.b.p{background:var(--sun);border-color:var(--sun);color:var(--onsea)}
+.b.s{border-color:var(--sea);color:var(--sea)}
+.ask{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;font-weight:700}
+</style>
+<header class="top"><div class="w">
+  <p class="kick">Colégio Perfil · BNCC Computação · 2027</p>
+  <h1>Planejamento do trimestre</h1>
+  <p class="lede">Fundamental I, com as aulas dos Livros do Professor.</p>
+  <div class="passos">
+    <div><span class="fl">1. Série</span><div class="chips" id="series"></div></div>
+    <div><span class="fl">2. Trimestre</span><div class="chips" id="tris"></div></div>
+    <div class="linha">
+      <div><span class="fl" id="diasl">3. Dia da aula</span><div class="dias" id="dias"></div></div>
+      <div><label class="fl" for="prof">Professor(a)</label><input id="prof" autocomplete="off" placeholder="Nome"></div>
+      <div><label class="fl" for="turma">Turma(s)</label><input id="turma" autocomplete="off" placeholder="ex.: 3º A"></div>
+    </div>
+    <div class="acts">
+      <button class="b p" type="button" id="baixar">Baixar planilha do trimestre</button>
+      <button class="b s" type="button" id="abrir">Abrir planilha salva</button>
+      <input type="file" id="arq" accept=".xlsx" hidden>
+      <button class="b" type="button" id="zerar">Reiniciar</button>
+    </div>
+  </div>
+</div></header>
+
+<style>
+main{padding-block:26px 64px}
+.cab h2{font-size:clamp(26px,3.6vw,36px);color:var(--sea)}
+.cab p{margin:4px 0 0;color:var(--mute)}
+.vis{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 6px}
+.vis button{min-height:42px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);font-weight:700;font-size:15px}
+.vis button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:var(--onsea)}
+.etapas{margin:18px 0 8px;border-top:1px solid var(--line)}
+.etapas summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font:700 17px var(--disp);color:var(--sea)}
+.etapas label{display:block;font-weight:700;margin:12px 0 6px}
+.etapas textarea{width:100%;min-height:150px;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-size:15px}
+.etapas small{color:var(--mute)}
+</style>
+<main class="w">
+<div class="cab"><h2 id="tit">Abrindo os livros…</h2><p id="sub"></p></div>
+<div class="vis" role="group" aria-label="Ver"><button type="button" data-v="aulas">Semana a semana</button><button type="button" data-v="mat">Por conteúdo de Matemática</button></div>
+
+<style>
+.sem{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
+@media(max-width:600px){.sem{grid-template-columns:minmax(0,1fr)}}
+.sem .wk{font:700 15px var(--disp);font-stretch:105%}
+.sem .wk small{display:block;font:400 13px "Atkinson Hyperlegible",sans-serif;color:var(--mute)}
+.sem .ev{display:block;font:400 13px "Atkinson Hyperlegible",sans-serif;color:var(--red)}
+.sem.vazia{color:var(--mute);font-size:14px;padding:8px 0}
+.au{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:start}
+.au+.au{margin-top:10px}
+.ab{display:block;text-align:start;border:0;background:none;padding:2px 0 2px 12px;border-left:4px solid var(--line);width:100%}
+.ab.pc{border-left-color:var(--pc)}.ab.md{border-left-color:var(--md)}.ab.cd{border-left-color:var(--cd)}
+.ab b{font-weight:700;font-size:17px}
+.ab .h{display:block;font-size:13px;color:var(--mute)}
+.ab .m{display:block;font-size:14px;color:var(--teal);margin-top:3px}
+.ab .m.sim{font-weight:700}
+.ab.livre{color:var(--mute);border-left-style:dashed}
+.ctl{display:flex;gap:4px;align-items:center}
+.ctl button{width:40px;height:40px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);font-size:16px;padding:0}
+.ctl input{width:22px;height:22px;accent-color:var(--sea);margin:0 6px}
+.dica{font-size:14px;color:var(--mute);margin:6px 0 0}
+@media(max-width:600px){.au{grid-template-columns:minmax(0,1fr)}.ctl{padding-left:16px}}
+.au.feita .ab b{text-decoration:line-through;text-decoration-color:var(--mute)}
+.fora{margin-top:22px;border-top:2px solid var(--sun);padding-top:8px}
+.fora h3{font-size:18px;color:var(--sun);margin-bottom:6px}
+.fora li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)}
+.fora ul{list-style:none;margin:0;padding:0}
+.mi{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:6px 18px;padding:12px 0;border-bottom:1px solid var(--line)}
+@media(max-width:600px){.mi{grid-template-columns:minmax(0,1fr)}}
+.mt>h3{font-size:20px;padding:10px 0 6px;border-bottom:2px solid var(--teal);margin-top:14px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;margin-top:4px}
+.tag.D{background:var(--sun);color:var(--onsea)}.tag.I{border:1.5px solid var(--teal);color:var(--teal)}
+.ref{display:block;text-align:start;border:0;background:none;padding:0;width:100%;margin-bottom:6px}
+.ref b{color:var(--sea)}.ref span{display:block;font-size:14px;color:var(--mute)}
+.ref i{font-style:normal;font-size:13px;font-weight:700}
+</style>
+<p class="dica">↑ ↓ mudam a ordem das aulas · × pula a aula · a caixa marca a aula como dada.</p>
+<details class="etapas" id="etapas"></details>
+<section id="lista" aria-live="polite"></section>
+</main>
+
+<style>
+dialog{width:min(760px,calc(100vw - 24px));max-height:calc(100vh - 24px);border:0;border-radius:14px;padding:0;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgb(0 0 0/.35)}
+dialog::backdrop{background:rgb(7 18 29/.55)}
+.dh{position:sticky;top:0;z-index:1;background:var(--panel);padding:16px 20px 12px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+.dh h2{font-size:clamp(22px,3vw,28px);color:var(--sea)}
+.dh .x{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-size:22px}
+.db{padding:14px 20px 24px}
+.db h3{font-size:17px;margin:18px 0 6px;color:var(--sea)}
+.db p{margin:0 0 8px}
+.kv{display:grid;grid-template-columns:7em minmax(0,1fr);gap:4px 14px;margin:0}
+.kv dt{font-weight:700}.kv dd{margin:0}
+@media(max-width:560px){.kv{grid-template-columns:minmax(0,1fr)}.kv dd{margin-bottom:8px}}
+.mat{border-left:4px solid var(--teal);padding:2px 0 2px 14px}
+.mat label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.mat input{width:22px;height:22px;accent-color:var(--teal);margin-top:2px}
+.mat span{font-size:14px;color:var(--mute);display:block}
+.mat span.tag{display:inline-block;color:var(--teal);font-size:12px}
+.t2 li{margin-bottom:6px}
+.db details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--sea)}
+.rt{width:100%;border-collapse:collapse;font-size:15px}
+.rt td{border-top:1px solid var(--line);padding:6px 8px 6px 0;vertical-align:top}
+.rt td:first-child{white-space:nowrap;color:var(--mute)}
+.db textarea{width:100%;min-height:80px;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-size:16px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;max-width:min(560px,calc(100vw - 32px));z-index:50;font-weight:700}
+</style>
+<dialog id="dlg" aria-labelledby="dtit"><div id="dlgc"></div></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const P=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d);};
+const ISO=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const ADD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const SEG=d=>ADD(d,-((d.getDay()+6)%7));
+const DDMM=s=>s.slice(8,10)+"/"+s.slice(5,7);
+const WD=["dom","seg","ter","qua","qui","sex","sáb"],WDL=["domingo","segunda","terça","quarta","quinta","sexta","sábado"],WDP=["domingos","segundas","terças","quartas","quintas","sextas","sábados"];
+const EIXO={pc:"Pensamento Computacional",md:"Mundo Digital",cd:"Cultura Digital"};
+const N2=n=>String(n).padStart(2,"0");
+
+/* Calendário 2027 provisório (o mesmo do planejamento do Evolua). Trocar aqui quando sair o oficial do Colégio Perfil. */
+const TRI=[{ini:"2027-01-26",fim:"2027-05-14"},{ini:"2027-05-17",fim:"2027-08-31"},{ini:"2027-09-01",fim:"2027-12-07"}];
+const SEM=[
+ {de:"2027-02-04",ate:"2027-02-10",nome:"Recesso de Carnaval"},{de:"2027-03-25",ate:"2027-03-26",nome:"Semana Santa"},
+ {de:"2027-04-21",ate:"2027-04-21",nome:"Tiradentes"},{de:"2027-05-27",ate:"2027-05-28",nome:"Corpus Christi"},
+ {de:"2027-06-21",ate:"2027-07-09",nome:"Férias escolares"},{de:"2027-06-24",ate:"2027-06-24",nome:"São João"},
+ {de:"2027-07-02",ate:"2027-07-02",nome:"Independência da Bahia"},{de:"2027-09-07",ate:"2027-09-07",nome:"Independência"},
+ {de:"2027-10-12",ate:"2027-10-12",nome:"Dia das Crianças"},{de:"2027-10-15",ate:"2027-10-15",nome:"Dia do Professor"},
+ {de:"2027-11-02",ate:"2027-11-02",nome:"Finados"},{de:"2027-11-15",ate:"2027-11-15",nome:"Proclamação da República"}];
+const OFF=new Set();SEM.forEach(x=>{for(let d=P(x.de);d<=P(x.ate);d=ADD(d,1))OFF.add(ISO(d));});
+
+const KEY="perfil-comp-f1-2027-v1";
+let DB=null,VIS="aulas";
+let ST=(()=>{try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.cfg)return j;}catch(e){}return {serie:"1",tri:0,cfg:{}};})();
+const salvar=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST));}catch(e){}};
+const padrao=s=>({dias:s==="1"?[1]:[1,3],prof:"",turma:"",ordem:[],skip:{},dada:{},nota:{},mat:{},res:{},evid:{}});
+function C(){if(!ST.cfg[ST.serie])ST.cfg[ST.serie]=padrao(ST.serie);return ST.cfg[ST.serie];}
+const ANO=()=>DB.anos[ST.serie];
+const AULA=n=>ANO().aulas.find(a=>a.n===n);
+const TP=()=>ST.serie==="1"?1:2;
+function ordem(){const c=C(),A=ANO().aulas.map(a=>a.n);const o=c.ordem.filter(n=>A.includes(n));A.forEach(n=>{if(!o.includes(n))o.push(n);});return o;}
+function mudar(fn){fn();salvar();desenha();}
+
+/* ── distribuição ── */
+function slots(){const c=C(),out=[];TRI.forEach((t,k)=>{for(let d=P(t.ini);d<=P(t.fim);d=ADD(d,1)){const n=c.dias.filter(x=>x===d.getDay()).length;if(!n||OFF.has(ISO(d)))continue;for(let j=0;j<n;j++)out.push({d:ISO(d),tri:k,wk:ISO(SEG(d)),it:null});}});return out;}
+function distribui(alinhar){
+  const c=C(),O=ordem().filter(n=>!c.skip[n]).map(AULA),S=slots(),t=TP(),over=[],info={};let p=0;
+  const vist=new Set();
+  O.forEach((a,i)=>{
+    if(alinhar&&a.u>1&&!vist.has(a.u)){const k=Math.min(a.u-1,2);while(p<S.length&&S[p].tri<k){S[p].it={k:"livre"};p++;}}
+    vist.add(a.u);
+    if(t===2)while(p<S.length-1&&S[p+1].wk!==S[p].wk&&S.length-p-1>=(O.length-i)*t){S[p].it={k:"livre"};p++;}
+    info[a.n]={d:[],tri:null};
+    for(let j=0;j<t;j++){const it={k:"aula",n:a.n,j};if(p<S.length){S[p].it=it;info[a.n].d.push(S[p].d);if(info[a.n].tri==null)info[a.n].tri=S[p].tri;p++;}else over.push(it);}
+  });
+  for(;p<S.length;p++)S[p].it={k:"livre"};
+  return {S,over,info};
+}
+function plano(){const r=distribui(true);if(r.over.length){const r2=distribui(false);if(r2.over.length<r.over.length)return r2;}return r;}
+
+/* ── Matemática ── */
+function matDe(n){const out=[];(DB.mat[ST.serie]||[]).forEach(u=>u.itens.forEach(i=>i.refs.forEach(r=>{if(+r.aula===n)out.push({id:u.nome+"|"+i.texto,u:u.nome,t:i.texto,nv:r.nivel,como:r.como});})));
+  return out.sort((a,b)=>a.nv===b.nv?0:a.nv==="D"?-1:1);}
+const escolhidas=n=>(C().mat[n]||[]);
+function linhaMat(n){const m=matDe(n);if(!m.length)return "";const e=escolhidas(n);
+  if(e.length)return `<span class="m sim">Vou trabalhar com Matemática: ${esc(m.filter(x=>e.includes(x.id)).map(x=>x.t).join("; "))}</span>`;
+  return `<span class="m">Matemática: ${esc(m[0].t)} (${m[0].nv==="D"?"direta":"indireta"})${m.length>1?" e mais "+(m.length-1):""}</span>`;}
+const cods=a=>a.h.filter(h=>/CO\d/.test(h[0])).map(h=>h[0]);
+
+/* ── etapas 1 e 2 (como no Evolua) ── */
+function aulasDoTri(k){const {S}=plano();return [...new Set(S.filter(s=>s.tri===k&&s.it.k==="aula").map(s=>s.it.n))].map(AULA);}
+function resAuto(k){const v=new Map();aulasDoTri(k).forEach(a=>a.h.filter(h=>/CO\d/.test(h[0])).forEach(h=>v.set(h[0],h[1])));return [...v].map(([c,t])=>c+" — "+t).join("\n");}
+function evidAuto(k){return aulasDoTri(k).map(a=>"Aula "+N2(a.n)+" · "+a.t+": "+a.ev).join("\n");}
+const resDe=k=>C().res[k]!=null?C().res[k]:resAuto(k);
+const evidDe=k=>C().evid[k]!=null?C().evid[k]:evidAuto(k);
+
+/* ── desenho ── */
+function topo(){
+  const c=C();
+  $("#series").innerHTML=["1","2","3","4","5"].map(s=>`<button type="button" data-s="${s}" aria-pressed="${s===ST.serie}">${s}º ano</button>`).join("");
+  $("#tris").innerHTML=TRI.map((t,k)=>`<button type="button" data-t="${k}" aria-pressed="${k===ST.tri}">${k+1}º · ${DDMM(t.ini)} a ${DDMM(t.fim)}</button>`).join("");
+  $("#diasl").textContent=c.dias.length>1?"3. Dias das aulas":"3. Dia da aula";
+  $("#dias").innerHTML=c.dias.map((d,i)=>`<select data-i="${i}" aria-label="Dia da ${i+1}ª aula">${[1,2,3,4,5].map(w=>`<option value="${w}"${w===d?" selected":""}>${WDL[w]}</option>`).join("")}</select>`).join("");
+  $("#prof").value=c.prof;$("#turma").value=c.turma;
+  document.querySelectorAll(".vis button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===VIS));
+}
+function desenha(){
+  if(!DB)return;topo();
+  const k=ST.tri,{S,over}=plano(),c=C(),g=S.filter(s=>s.tri===k),na=aulasDoTri(k);
+  const nMat=na.filter(a=>matDe(a.n).length).length;
+  $("#tit").textContent=`${ST.serie}º ano · ${k+1}º trimestre`;
+  $("#sub").textContent=`${na.length} aulas de “${ANO().tema}”, ${TP()===2?"cada uma em 2 tempos na semana, às "+[...new Set(c.dias)].map(d=>WDP[d]).join(" e "):"uma por semana, às "+WDP[c.dias[0]]}. ${nMat} conversam com Matemática.`;
+  $("#etapas").innerHTML=`<summary>Resultados esperados e evidências (1ª e 2ª etapas)</summary>
+    <label for="res">1ª etapa · Resultados esperados</label><textarea id="res">${esc(resDe(k))}</textarea>
+    <label for="evid">2ª etapa · Evidências de aprendizagem</label><textarea id="evid">${esc(evidDe(k))}</textarea>
+    <small>Vêm prontos do livro. Pode editar; o texto vai para a planilha.</small>`;
+  if(VIS==="mat"){matLista(k);return;}
+  const porSem={};g.forEach(s=>(porSem[s.wk]=porSem[s.wk]||[]).push(s));
+  let h="";const t=TRI[k];
+  for(let w=SEG(P(t.ini));w<=P(t.fim);w=ADD(w,7)){
+    const wk=ISO(w),ss=porSem[wk]||[],a=w,b=ADD(w,4),ev=SEM.filter(x=>P(x.de)<=b&&P(x.ate)>=a);
+    const evh=ev.map(x=>`<span class="ev">${esc(x.nome)}</span>`).join("");
+    if(!ss.length){h+=`<div class="sem vazia"><div class="wk">Semana de ${DDMM(wk)}</div><div>Sem aula${ev.length?": "+esc([...new Set(ev.map(x=>x.nome))].join(", ")):""}</div></div>`;continue;}
+    const grupos=[];ss.forEach(s=>{const key=s.it.k==="aula"?"a"+s.it.n:"l"+grupos.length;const gg=grupos.find(x=>x.key===key);if(gg)gg.s.push(s);else grupos.push({key,it:s.it,s:[s]});});
+    h+=`<div class="sem"><div class="wk">Semana de ${DDMM(wk)}${evh}</div><div>${grupos.map(gr=>grupoHTML(gr)).join("")}</div></div>`;
+  }
+  const fora=ordem().filter(n=>c.skip[n]&&AULA(n).u===k+1).map(AULA);
+  const ov=k===2?[...new Set(over.map(o=>o.n))].map(AULA):[];
+  if(fora.length||ov.length)h+=`<div class="fora">${ov.length?`<h3>Não cabem no ano</h3><ul>${ov.map(a=>`<li><span>Aula ${N2(a.n)} · ${esc(a.t)}</span></li>`).join("")}</ul>`:""}${fora.length?`<h3>Aulas puladas</h3><ul>${fora.map(a=>`<li><span>Aula ${N2(a.n)} · ${esc(a.t)}</span><button class="b" type="button" data-volta="${a.n}">Voltar</button></li>`).join("")}</ul>`:""}</div>`;
+  $("#lista").innerHTML=h;
+}
+function grupoHTML(gr){
+  const dts=gr.s.map(s=>WD[P(s.d).getDay()]+" "+DDMM(s.d)).join(" e ");
+  if(gr.it.k!=="aula")return `<div class="au"><div class="ab livre">Tempo livre <span class="h">${dts} · retomada, avaliação ou projeto da turma</span></div></div>`;
+  const a=AULA(gr.it.n),c=C(),f=!!c.dada[a.n];
+  const parte=TP()===2&&gr.s.length===1?(gr.it.j===0?" · só o tempo 1 nesta semana":" · tempo 2"):"";
+  return `<div class="au${f?" feita":""}"><button type="button" class="ab ${a.e}" data-n="${a.n}"><b>Aula ${N2(a.n)} · ${esc(a.t)}</b><span class="h">${dts}${parte} · ${esc(cods(a).join(", "))}</span>${linhaMat(a.n)}</button>
+    <div class="ctl"><button type="button" data-up="${a.n}" aria-label="Subir a aula ${a.n}">↑</button><button type="button" data-dn="${a.n}" aria-label="Descer a aula ${a.n}">↓</button><button type="button" data-pula="${a.n}" aria-label="Pular a aula ${a.n}" title="Pular">×</button><input type="checkbox" data-dada="${a.n}"${f?" checked":""} aria-label="Aula ${a.n} dada" title="Aula dada"></div></div>`;
+}
+function matLista(k){
+  const M=DB.mat[ST.serie],{info}=plano(),c=C();let h="";
+  M.forEach(u=>{
+    const rows=u.itens.map(i=>{const refs=i.refs.filter(r=>info[+r.aula]&&info[+r.aula].tri===k);if(!refs.length)return "";
+      return `<div class="mi"><div><b>${esc(i.texto)}</b><br><span class="tag ${i.status==="D"?"D":"I"}">${i.status==="D"?"direta":"indireta"}</span></div><div>${refs.map(r=>{const sel=escolhidas(+r.aula).includes(u.nome+"|"+i.texto);
+        return `<button type="button" class="ref" data-n="${+r.aula}"><b>Aula ${esc(r.aula)} · ${esc(r.titulo)}</b> <i>${DDMM(info[+r.aula].d[0])} · ${r.nivel==="D"?"direta":"indireta"}${sel?" · marcada":""}</i><span>${esc(r.como)}</span></button>`;}).join("")}</div></div>`;}).join("");
+    if(rows)h+=`<div class="mt"><h3>${esc(u.nome)}</h3>${rows}</div>`;
+  });
+  $("#lista").innerHTML=h||`<p>Nenhuma aula deste trimestre conversa com Matemática.</p>`;
+}
+
+/* ── aula ── */
+function abrir(n){
+  const a=AULA(n),c=C(),{info}=plano(),f=info[n],m=matDe(n),e=escolhidas(n),U=ANO().units;
+  const quando=f&&f.d.length?f.d.map(d=>WDL[P(d).getDay()]+", "+DDMM(d)).join(" e "):c.skip[n]?"pulada":"não cabe no ano";
+  $("#dlgc").innerHTML=`<div class="dh"><div><p class="kick" style="font-size:14px">${ST.serie}º ano · Unidade ${a.u} · ${esc(U[a.u-1])} · Aula ${N2(a.n)}</p><h2 id="dtit">${esc(a.t)}</h2><p style="font:italic 17px var(--ital);margin:2px 0 0">${esc(a.l)}</p></div><button class="x" type="button" data-fecha aria-label="Fechar">×</button></div>
+  <div class="db"><p><b>Quando:</b> ${esc(quando)}</p>
+  <dl class="kv"><dt>Pergunta</dt><dd>${esc(a.q)}</dd><dt>Intenção</dt><dd>${esc(a.it)}</dd><dt>Como</dt><dd>${esc(a.co)}</dd><dt>Entrega</dt><dd>${esc(a.en)}</dd></dl>
+  <h3>Habilidades</h3>${a.h.map(x=>`<p><b>${esc(x[0])}</b> ${esc(x[1])}</p>`).join("")}
+  ${m.length?`<h3>Matemática: quer trabalhar?</h3><p style="color:var(--mute);font-size:15px">Marque as conexões que você vai explorar. Elas aparecem na semana e na planilha.</p><div class="mat">${m.map(x=>`<label><input type="checkbox" data-mat="${n}" value="${esc(x.id)}"${e.includes(x.id)?" checked":""}><div><b>${esc(x.t)}</b> <span class="tag ${x.nv}">${x.nv==="D"?"direta":"indireta"}</span><span>${esc(x.u)} · ${esc(x.como)}</span></div></label>`).join("")}</div>`:`<h3>Matemática</h3><p style="color:var(--mute)">Esta aula não tem conexão mapeada com Matemática.</p>`}
+  ${TP()===2?`<h3>Tempo 2 · aprofundar</h3><ul class="t2"><li><b>Retomar:</b> volte à pergunta “${esc(a.q)}”</li>${a.pl?`<li><b>Versão plugada (opcional):</b> ${esc(a.pl)}</li>`:""}${a.cs?`<li><b>Aprofundar:</b> ${esc(a.cs)}</li>`:""}${a.pa?`<li><b>Projeto-âncora:</b> ${esc(a.pa)}</li>`:""}${a.bi?`<li><b>Bilhete de saída:</b> ${esc(a.bi)}</li>`:""}</ul>`:(a.bi?`<h3>Bilhete de saída</h3><p>${esc(a.bi)}</p>`:"")}
+  <details><summary>Roteiro completo do livro</summary><table class="rt"><tbody>${a.ro.map(r=>`<tr><td>${esc(r[0])}</td><td><b>${esc(r[1])}</b><br>${esc(r[2])}</td></tr>`).join("")}</tbody></table>${a.sg?`<p style="margin-top:10px"><b>Segurança e inclusão:</b> ${esc(a.sg)}</p>`:""}</details>
+  <h3>Minha nota</h3><textarea data-nota="${n}" placeholder="Ajustes, materiais, o que deu certo">${esc(c.nota[n]||"")}</textarea>
+  <p style="margin-top:12px;font-size:14px;color:var(--mute)">Recursos para imprimir: <a href="https://claude.ai/artifact/JPi2hUf3z7PtTXRw6Arsbp" target="_blank" rel="noopener" style="color:var(--sea)">livro digital do ${ST.serie}º ano ↗</a></p></div>`;
+  const d=$("#dlg");try{d.showModal();}catch(x){d.setAttribute("open","");}
+}
+
+/* ── planilha .xlsx (sem biblioteca) ── */
+const _crcT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=_crcT[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0;}
+function zip(arqs){
+  const enc=new TextEncoder(),partes=[],central=[];let off=0;
+  const ag=new Date(),tm=(ag.getHours()<<11)|(ag.getMinutes()<<5)|(ag.getSeconds()>>1),dt=((ag.getFullYear()-1980)<<9)|((ag.getMonth()+1)<<5)|ag.getDate();
+  const W=(dv,l)=>l.forEach(([o,v,s])=>s===4?dv.setUint32(o,v,true):dv.setUint16(o,v,true));
+  arqs.forEach(f=>{const nome=enc.encode(f.nome),dados=typeof f.dados==="string"?enc.encode(f.dados):f.dados,crc=crc32(dados);
+    const lh=new DataView(new ArrayBuffer(30));W(lh,[[0,0x04034b50,4],[4,20,2],[6,0x0800,2],[8,0,2],[10,tm,2],[12,dt,2],[14,crc,4],[18,dados.length,4],[22,dados.length,4],[26,nome.length,2],[28,0,2]]);
+    const ch=new DataView(new ArrayBuffer(46));W(ch,[[0,0x02014b50,4],[4,20,2],[6,20,2],[8,0x0800,2],[10,0,2],[12,tm,2],[14,dt,2],[16,crc,4],[20,dados.length,4],[24,dados.length,4],[28,nome.length,2],[30,0,2],[32,0,2],[34,0,2],[36,0,2],[38,0,4],[42,off,4]]);
+    partes.push(new Uint8Array(lh.buffer),nome,dados);central.push(new Uint8Array(ch.buffer),nome);off+=30+nome.length+dados.length;});
+  const tamC=central.reduce((a,b)=>a+b.length,0),fim=new DataView(new ArrayBuffer(22));
+  W(fim,[[0,0x06054b50,4],[4,0,2],[6,0,2],[8,arqs.length,2],[10,arqs.length,2],[12,tamC,4],[16,off,4],[20,0,2]]);
+  const tudo=[...partes,...central,new Uint8Array(fim.buffer)],out=new Uint8Array(tudo.reduce((a,b)=>a+b.length,0));let p=0;tudo.forEach(b=>{out.set(b,p);p+=b.length;});return out;
+}
+const xE=s=>String(s==null?"":s).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const COL=i=>{let s="";i++;while(i){const r=(i-1)%26;s=String.fromCharCode(65+r)+s;i=Math.floor((i-1)/26);}return s;};
+const serial=iso=>{const[y,m,d]=iso.split("-").map(Number);return(Date.UTC(y,m-1,d)-Date.UTC(1899,11,30))/864e5;};
+const ESTILOS=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="dd/mm/yyyy"/></numFmts>
+<fonts count="5"><font><sz val="10"/><name val="Arial"/></font><font><b/><sz val="10"/><name val="Arial"/></font><font><b/><sz val="14"/><color rgb="FF1B6CA8"/><name val="Arial"/></font><font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Arial"/></font><font><sz val="10"/><color rgb="FF666666"/><name val="Arial"/></font></fonts>
+<fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1B6CA8"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFC95F05"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFEDF4FA"/><bgColor indexed="64"/></patternFill></fill></fills>
+<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FFC0C8D0"/></left><right style="thin"><color rgb="FFC0C8D0"/></right><top style="thin"><color rgb="FFC0C8D0"/></top><bottom style="thin"><color rgb="FFC0C8D0"/></bottom><diagonal/></border></borders>
+<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+<cellXfs count="9"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
+<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/>
+<xf numFmtId="0" fontId="3" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>
+<xf numFmtId="0" fontId="3" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"/>
+<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>
+<xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment vertical="top"/></xf>
+<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="top"/></xf>
+<xf numFmtId="0" fontId="4" fillId="4" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>
+<xf numFmtId="0" fontId="1" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf></cellXfs>
+<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+function cel(ref,v,s){if(v==null||v==="")return s?`<c r="${ref}" s="${s}"/>`:"";if(typeof v==="number")return `<c r="${ref}" s="${s||0}"><v>${v}</v></c>`;return `<c r="${ref}" s="${s||0}" t="inlineStr"><is><t xml:space="preserve">${xE(v)}</t></is></c>`;}
+function alt(cells,larg){let l=1;cells.forEach((c,i)=>{const v=c&&typeof c==="object"?c.v:c;if(typeof v!=="string")return;const w=Math.max(4,larg[i]||10);l=Math.max(l,v.split("\n").reduce((a,p)=>a+Math.max(1,Math.ceil(p.length/(w*1.05))),0));});return Math.min(409,Math.max(15,l*13+3));}
+function folha({larg,linhas,merges=[],congelar=0,filtro=null,deitada=false}){
+  let x=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">`;
+  if(deitada)x+=`<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>`;
+  x+=`<sheetViews><sheetView workbookViewId="0">`+(congelar?`<pane ySplit="${congelar}" topLeftCell="A${congelar+1}" activePane="bottomLeft" state="frozen"/>`:"")+`</sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/>`;
+  if(larg)x+=`<cols>`+larg.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join("")+`</cols>`;
+  x+=`<sheetData>`;
+  linhas.forEach((ln,ri)=>{const r=ri+1,ht=ln.ht||(ln.alto?alt(ln.cells,larg):null);
+    x+=`<row r="${r}"${ht?` ht="${ht}" customHeight="1"`:""}>`+ln.cells.map((c,ci)=>{const o=(c!=null&&typeof c==="object")?c:{v:c};return cel(COL(ci)+r,o.v,o.s!=null?o.s:ln.s);}).join("")+`</row>`;});
+  x+=`</sheetData>`;if(filtro)x+=`<autoFilter ref="${filtro}"/>`;
+  if(merges.length)x+=`<mergeCells count="${merges.length}">`+merges.map(m=>`<mergeCell ref="${m}"/>`).join("")+`</mergeCells>`;
+  x+=`<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/>`;
+  if(deitada)x+=`<pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/>`;
+  return x+`</worksheet>`;
+}
+function pasta(fs){
+  const ct=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>`+fs.map((f,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")+`</Types>`;
+  const rels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`;
+  const wb=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView activeTab="0"/></bookViews><sheets>`+fs.map((f,i)=>`<sheet name="${xE(f.nome)}" sheetId="${i+1}"${f.oculta?' state="hidden"':""} r:id="rId${i+1}"/>`).join("")+`</sheets></workbook>`;
+  const wbr=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">`+fs.map((f,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join("")+`<Relationship Id="rId${fs.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`;
+  return zip([{nome:"[Content_Types].xml",dados:ct},{nome:"_rels/.rels",dados:rels},{nome:"xl/workbook.xml",dados:wb},{nome:"xl/_rels/workbook.xml.rels",dados:wbr},{nome:"xl/styles.xml",dados:ESTILOS},...fs.map((f,i)=>({nome:`xl/worksheets/sheet${i+1}.xml`,dados:f.xml}))]);
+}
+const nomeArq=t=>t.replace(/º/g,"o").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9 ._-]+/g,"").replace(/\s+/g," ").trim()+".xlsx";
+const noClaude=()=>typeof window.claude!=="undefined"&&window.claude&&typeof window.claude.use==="function";
+let _dl;
+function capDl(){if(_dl!==undefined)return Promise.resolve(_dl);if(!noClaude())return Promise.resolve(_dl=null);return window.claude.use("downloads").then(x=>(_dl=x||null),()=>(_dl=null));}
+const ERRO_DL={host_unavailable:"Este aparelho não salva arquivos pelo app do Claude. Abra a ferramenta num computador ou no navegador para baixar.",too_large:"A planilha ficou grande demais para baixar por aqui.",rate_limited:"Já há um download esperando confirmação. Confirme ou cancele e tente de novo."};
+async function baixar(bytes,nome){
+  const tipo="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",dl=await capDl();
+  if(dl){try{await dl.save({filename:nome,data:new Blob([bytes],{type:tipo})});}catch(e){const k=e&&e.code;if(k!=="declined")aviso(ERRO_DL[k]||"Não foi possível baixar a planilha aqui. Tente de novo.");}return;}
+  const url=URL.createObjectURL(new Blob([bytes],{type:tipo}));const a=document.createElement("a");a.href=url;a.download=nome;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
+}
+/* leitura da planilha salva */
+async function inflar(u8){const s=new Blob([u8]).stream().pipeThrough(new DecompressionStream("deflate-raw"));return new Uint8Array(await new Response(s).arrayBuffer());}
+async function lerEstado(buf){
+  const u8=new Uint8Array(buf),dv=new DataView(u8.buffer),dec=new TextDecoder();let e=-1;
+  for(let i=u8.length-22;i>=Math.max(0,u8.length-70000);i--)if(dv.getUint32(i,true)===0x06054b50){e=i;break;}
+  if(e<0)throw new Error("Este arquivo não é uma planilha .xlsx.");
+  const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const arq={};
+  for(let i=0;i<n;i++){if(dv.getUint32(p,true)!==0x02014b50)break;const met=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);arq[dec.decode(u8.subarray(p+46,p+46+nl))]={met,cs,lo};p+=46+nl+xl+cl;}
+  const txt=async nm=>{const f=arq[nm];if(!f)return null;const ini=f.lo+30+dv.getUint16(f.lo+26,true)+dv.getUint16(f.lo+28,true),d=u8.subarray(ini,ini+f.cs);return dec.decode(f.met===0?d:await inflar(d));};
+  const ss=[],ssx=await txt("xl/sharedStrings.xml");
+  const un=s=>s.replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&#(\d+);/g,(m,d)=>String.fromCodePoint(+d)).replace(/&amp;/g,"&");
+  const tT=b=>un((b.match(/<t(?:\s[^>]*)?>([\s\S]*?)<\/t>/g)||[]).map(t=>t.replace(/<t(?:\s[^>]*)?>|<\/t>/g,"")).join(""));
+  if(ssx)ssx.replace(/<si>([\s\S]*?)<\/si>/g,(m,b)=>{ss.push(tT(b));});
+  for(const nm of Object.keys(arq).filter(k=>/^xl\/worksheets\/sheet\d+\.xml$/.test(k))){
+    const x=await txt(nm),vals=[];
+    x.replace(/<c\b[^>]*?\br="A\d+"([^>]*?)>([\s\S]*?)<\/c>/g,(m,a,b)=>{vals.push(/t="s"/.test(m)?ss[+((b.match(/<v>(\d+)<\/v>/)||[])[1])]:tT(b));});
+    if(vals[0]==="perfil-comp-f1-2027-v1"){const j=JSON.parse(vals.slice(1).join(""));if(!j.cfg||!j.serie)throw new Error("Planilha incompleta.");return j;}
+  }
+  throw new Error("Esta planilha não foi baixada deste planejamento.");
+}
+
+
+
+function planilha(){
+  const c=C(),k=ST.tri,{S}=plano(),s=ST.serie,t=TRI[k],g=S.filter(x=>x.tri===k);
+  const larg=[18,34,36,7,20,22,36],lin=[],mg=["A1:G1"];
+  lin.push({cells:[`Colégio Perfil · Planejamento trimestral 2027 · BNCC Computação`],s:1,ht:22});lin.push({cells:[]});
+  const nt=new Set(g.filter(x=>x.it.k==="aula").map(x=>x.it.n)).size;
+  [["Nome do docente",c.prof],["Componente curricular","BNCC Computação · Livro do Professor “"+ANO().tema+"”"],["Série / turmas",s+"º ano"+(c.turma?" — "+c.turma:"")],
+   ["Unidade letiva",(k+1)+"º trimestre · "+DDMM(t.ini)+" a "+DDMM(t.fim)+"/2027"],["Carga horária",(TP()===2?"2 aulas por semana":"1 aula por semana")+" · "+nt+" aulas do livro no trimestre"]]
+   .forEach(([a,b])=>{const r=lin.length+1;lin.push({cells:[{v:a,s:8},b,null,null,null,null,null],s:4});mg.push("B"+r+":G"+r);});
+  lin.push({cells:[]});
+  const L=larg.reduce((a,b)=>a+b,0)*1.15;
+  const bloco=(tit,txt)=>{const r1=lin.length+1;lin.push({cells:[tit,"","","","","",""],s:3});const r2=lin.length+1;
+    const n=String(txt||"").split("\n").reduce((a,p)=>a+Math.max(1,Math.ceil(p.length/L)),0);
+    lin.push({cells:[txt||"",null,null,null,null,null,null],s:4,ht:Math.min(409,Math.max(30,n*12.6+5))});lin.push({cells:[]});mg.push("A"+r1+":G"+r1,"A"+r2+":G"+r2);};
+  bloco("1ª ETAPA — RESULTADOS ESPERADOS",resDe(k));bloco("2ª ETAPA — EVIDÊNCIAS DE APRENDIZAGEM",evidDe(k));
+  const r3=lin.length+1;lin.push({cells:["3ª ETAPA — SEQUÊNCIA DIDÁTICA","","","","","",""],s:3});mg.push("A"+r3+":G"+r3);
+  lin.push({cells:["Semana de aplicação","Conteúdo (aula do livro)","Metodologia","Aulas","Habilidades","Calendário","Matemática"],s:2,ht:28});
+  const porSem={};g.forEach(x=>(porSem[x.wk]=porSem[x.wk]||[]).push(x));
+  for(let w=SEG(P(t.ini));w<=P(t.fim);w=ADD(w,7)){
+    const wk=ISO(w),ss=porSem[wk]||[],ev=SEM.filter(x=>P(x.de)<=ADD(w,4)&&P(x.ate)>=w).map(x=>x.nome).join("; "),sl=DDMM(wk)+" a "+DDMM(ISO(ADD(w,4)));
+    if(!ss.length){lin.push({cells:[sl,"Sem aula","","","",ev,""],s:7});continue;}
+    const ns=[...new Set(ss.filter(x=>x.it.k==="aula").map(x=>x.it.n))];
+    ns.forEach(n=>{const a=AULA(n),q=ss.filter(x=>x.it.n===n).length,m=matDe(n),e=escolhidas(n);
+      lin.push({cells:[sl,"Aula "+N2(n)+" · "+a.t+"\nPergunta: "+a.q+"\nEntrega: "+a.en,a.co+(TP()===2?"\nTempo 2: retomar, aprofundar e fechar a entrega":""),{v:q,s:6},cods(a).join(", "),ev,
+        e.length?m.filter(x=>e.includes(x.id)).map(x=>x.t+" ("+(x.nv==="D"?"direta":"indireta")+")").join("; "):""],s:4,alto:true});});
+    const liv=ss.filter(x=>x.it.k==="livre").length;
+    if(liv)lin.push({cells:[sl,"Tempo livre: retomada, avaliação ou projeto da turma","",{v:liv,s:6},"",ev,""],s:7});
+  }
+  const fs=[{nome:(k+1)+"o trimestre",xml:folha({larg,linhas:lin,merges:mg,deitada:true})}];
+  const est=JSON.stringify({v:"perfil-comp-f1-2027-v1",serie:s,cfg:c}),pd=[];for(let i=0;i<est.length;i+=30000)pd.push({cells:[est.slice(i,i+30000)]});
+  fs.push({nome:"_estado",oculta:true,xml:folha({larg:[20],linhas:[{cells:["perfil-comp-f1-2027-v1"]},...pd]})});
+  return pasta(fs);
+}
+
+let _tt;function aviso(t){const e=$("#toast");e.textContent=t;e.hidden=false;clearTimeout(_tt);_tt=setTimeout(()=>e.hidden=true,5000);}
+function move(n,dir){const c=C(),o=ordem(),ativos=o.filter(x=>!c.skip[x]),i=ativos.indexOf(n),j=i+dir;if(j<0||j>=ativos.length)return;
+  const a=o.indexOf(ativos[i]),b=o.indexOf(ativos[j]);[o[a],o[b]]=[o[b],o[a]];c.ordem=o;}
+
+document.addEventListener("click",ev=>{
+  const t=ev.target.closest("button");if(!t)return;const d=t.dataset;
+  if(d.s){ST.serie=d.s;C();salvar();desenha();return;}
+  if(d.t){ST.tri=+d.t;salvar();desenha();return;}
+  if(d.v){VIS=d.v;desenha();return;}
+  if(d.fecha!=null){const g=$("#dlg");g.close?g.close():g.removeAttribute("open");return;}
+  if(d.up){mudar(()=>move(+d.up,-1));return;}
+  if(d.dn){mudar(()=>move(+d.dn,1));return;}
+  if(d.pula){mudar(()=>{C().skip[d.pula]=1;});aviso("Aula "+d.pula+" pulada. Ela fica no fim da lista do trimestre, com o botão Voltar.");return;}
+  if(d.volta){mudar(()=>{delete C().skip[d.volta];});return;}
+  if(d.n){abrir(+d.n);return;}
+  if(t.id==="baixar"){try{const c=C();baixar(planilha(),nomeArq(`Computacao 2027 ${ST.serie}o ano ${ST.tri+1}o tri${c.turma?" "+c.turma:""}`));}catch(e){aviso("Não consegui montar a planilha: "+e.message);}return;}
+  if(t.id==="abrir"){$("#arq").click();return;}
+  if(t.id==="zerar"){t.outerHTML=`<span class="ask" id="ask">Apagar o plano do ${ST.serie}º ano? <button class="b" type="button" id="zsim">Sim, reiniciar</button><button class="b" type="button" id="znao">Não</button></span>`;return;}
+  if(t.id==="zsim"||t.id==="znao"){if(t.id==="zsim"){ST.cfg[ST.serie]=padrao(ST.serie);salvar();aviso("Plano do "+ST.serie+"º ano reiniciado.");}
+    $("#ask").outerHTML=`<button class="b" type="button" id="zerar">Reiniciar</button>`;desenha();return;}
+});
+document.addEventListener("change",ev=>{
+  const t=ev.target,d=t.dataset;
+  if(d.dada){mudar(()=>{const c=C();if(t.checked)c.dada[d.dada]=1;else delete c.dada[d.dada];});return;}
+  if(d.mat){const c=C(),l=(c.mat[d.mat]||[]).filter(x=>x!==t.value);if(t.checked)l.push(t.value);if(l.length)c.mat[d.mat]=l;else delete c.mat[d.mat];salvar();return;}
+  if(d.i!=null&&t.closest("#dias")){mudar(()=>{C().dias[+d.i]=+t.value;});return;}
+  if(t.id==="prof"||t.id==="turma"){C()[t.id]=t.value.trim();salvar();return;}
+  if(t.id==="res"||t.id==="evid"){C()[t.id][ST.tri]=t.value;salvar();return;}
+  if(t.id==="arq"){const f=t.files[0];t.value="";if(!f)return;f.arrayBuffer().then(lerEstado).then(j=>{ST.serie=j.serie;ST.cfg[j.serie]=j.cfg;salvar();desenha();aviso("Planilha aberta: "+j.serie+"º ano"+(j.cfg.turma?" · "+j.cfg.turma:"")+".");}).catch(e=>aviso(e.message||"Não consegui abrir esta planilha."));}
+});
+document.addEventListener("input",ev=>{const t=ev.target;if(t.dataset.nota){const c=C();if(t.value.trim())c.nota[t.dataset.nota]=t.value;else delete c.nota[t.dataset.nota];salvar();}});
+$("#dlg").addEventListener("close",()=>desenha());
+
+(async()=>{
+  try{const r=await fetch("dados.json");if(!r.ok)throw 0;const rd=r.body.getReader(),parts=[];let got=0;
+    for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$("#tit").textContent=`Abrindo os livros… ${Math.round(got/1024)} KB`;}
+    const all=new Uint8Array(got);let o=0;parts.forEach(p=>{all.set(p,o);o+=p.length;});DB=JSON.parse(new TextDecoder().decode(all));
+  }catch(e){$("#tit").textContent="Não consegui abrir os livros. Recarregue a página.";return;}
+  if(!DB.anos[ST.serie])ST.serie="1";
+  desenha();
+})();
+}
+</script>
+</body>
+</html>
